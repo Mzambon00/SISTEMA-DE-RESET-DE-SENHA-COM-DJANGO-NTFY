@@ -1,0 +1,57 @@
+﻿{% extends "accounts/base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="text-center mb-4">📝 Cadastro de Usuário</h3>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">👤 Usuário</label>
+                        <input type="text" name="username" class="form-control" placeholder="Digite seu usuário" required>
+                        <small class="text-muted">Obrigatório. 150 caracteres ou menos.</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">📧 Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">🔒 Senha</label>
+                        <input type="password" name="password1" class="form-control" placeholder="Digite sua senha" required>
+                        <small class="text-muted">Sua senha não pode ser muito comum e deve ter pelo menos 8 caracteres.</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">✅ Confirmar Senha</label>
+                        <input type="password" name="password2" class="form-control" placeholder="Digite a senha novamente" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="text-center">
+                    <p>Já tem conta? <a href="{% url 'login' %}">Faça login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    label {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+</style>
+{% endblock %}
